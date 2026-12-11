@@ -1,0 +1,17 @@
+[Unit]
+Description=Nova Voice Assistant
+After=network.target ollama.service sound.target
+Wants=ollama.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/nova
+Environment="DISPLAY=:0"
+Environment="PULSE_RUNTIME_PATH=/run/user/1000/pulse"
+ExecStart=/home/pi/nova/venv/bin/python main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

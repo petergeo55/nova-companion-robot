@@ -1,0 +1,8 @@
+openai-whisper
+sounddevice
+scipy
+numpy
+ollama
+gtts
+pygame
+opencv-python
